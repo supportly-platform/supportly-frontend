@@ -1,0 +1,53 @@
+:root {
+  /* One deliberate typeface across the product: compact, technical, and calm. */
+  --font-display:
+    var(--font-geist-mono), "Geist Mono", "SFMono-Regular", Menlo, ui-monospace, monospace;
+  --font-interface:
+    var(--font-geist-mono), "Geist Mono", "SFMono-Regular", Menlo, ui-monospace, monospace;
+  --font-mono:
+    var(--font-geist-mono), "Geist Mono", "SFMono-Regular", Menlo, ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-interface);
+  font-size: 12px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.04;
+}
+h2 {
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  line-height: 1.12;
+}
+h3 {
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+.eyebrow {
+  color: var(--accent-strong);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 550;
+}
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: -0.02em;
+}

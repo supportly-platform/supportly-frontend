@@ -1,0 +1,52 @@
+.glow-ambient,
+.glow-hero,
+.glow-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-ambient::before,
+.glow-hero::before,
+.glow-card::before {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  border-radius: inherit;
+}
+
+.glow-ambient::before {
+  inset: -18% -8% 8%;
+  background: radial-gradient(ellipse at 48% 0%, rgba(111, 90, 255, 0.22), transparent 62%);
+  filter: blur(34px);
+}
+
+.glow-hero::before {
+  inset: -30% -12% -4%;
+  background:
+    radial-gradient(ellipse at 38% 12%, rgba(127, 101, 255, 0.24), transparent 48%),
+    radial-gradient(ellipse at 78% 18%, rgba(54, 83, 219, 0.14), transparent 42%);
+  filter: blur(42px);
+}
+
+.glow-card::before {
+  inset: 8% 12% -10%;
+  background: radial-gradient(ellipse, rgba(141, 113, 255, 0.14), transparent 68%);
+  filter: blur(28px);
+}
+
+.gradient-violet {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--indigo) 100%);
+}
+
+.gradient-surface {
+  background: linear-gradient(145deg, rgba(29, 32, 48, 0.92), rgba(16, 18, 29, 0.96));
+}
+
+.beam-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.027) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.027) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}

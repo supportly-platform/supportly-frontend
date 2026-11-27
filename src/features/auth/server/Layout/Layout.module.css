@@ -1,0 +1,182 @@
+.root {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  padding: 56px 24px;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 12% 92%, rgba(112, 83, 255, 0.18), transparent 34%),
+    radial-gradient(ellipse at 91% 3%, rgba(65, 81, 213, 0.13), transparent 32%),
+    linear-gradient(145deg, #080912 0%, var(--auth-background, #0b0b15) 48%, #090a13 100%);
+}
+
+.root::before,
+.root::after {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  content: "";
+}
+
+.root::before {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(122, 96, 255, 0.11), transparent 31%),
+    radial-gradient(ellipse at 55% 108%, rgba(99, 65, 233, 0.13), transparent 42%);
+  filter: blur(28px);
+}
+
+.root::after {
+  opacity: 0.22;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 0.5px, transparent 0.5px);
+  background-size: 5px 5px;
+  mix-blend-mode: soft-light;
+}
+
+.orbit,
+.beam,
+.noise {
+  position: absolute;
+  pointer-events: none;
+}
+
+.orbit {
+  z-index: -2;
+  width: min(72vw, 900px);
+  aspect-ratio: 1.7;
+  border: 1px solid rgba(160, 139, 255, 0.1);
+  border-radius: 50%;
+  filter: blur(0.5px);
+  transform: rotate(-17deg);
+}
+
+.orbitOne {
+  top: 48%;
+  left: -28%;
+  box-shadow:
+    0 0 75px rgba(106, 80, 255, 0.11),
+    0 0 0 18px rgba(106, 80, 255, 0.018);
+}
+
+.orbitTwo {
+  top: -12%;
+  right: -31%;
+  opacity: 0.65;
+  transform: rotate(18deg);
+  box-shadow: 0 0 90px rgba(90, 94, 255, 0.12);
+}
+
+.beam {
+  z-index: -2;
+  width: 65vw;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(155, 131, 255, 0.2), transparent);
+  filter: blur(3px);
+}
+
+.beamOne {
+  top: 20%;
+  left: -18%;
+  transform: rotate(27deg);
+}
+
+.beamTwo {
+  right: -19%;
+  bottom: 19%;
+  transform: rotate(-24deg);
+}
+
+.noise {
+  inset: 0;
+  z-index: -1;
+  opacity: 0.24;
+  background: linear-gradient(120deg,
+      transparent 0 35%,
+      rgba(255, 255, 255, 0.018) 50%,
+      transparent 65%);
+  background-size: 200% 100%;
+  animation: lightSweep 14s ease-in-out infinite;
+}
+
+.card {
+  width: min(100%, 460px);
+  padding: 34px 40px 36px;
+  border: 1px solid rgba(180, 165, 255, 0.15);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(24, 24, 39, 0.88), rgba(15, 16, 28, 0.84));
+  box-shadow:
+    0 30px 100px rgba(0, 0, 0, 0.42),
+    0 0 70px rgba(108, 82, 255, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(18px);
+  animation: cardIn 500ms var(--ease-emphasized) both;
+}
+
+.caption {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  left: 24px;
+  margin: 0;
+  color: rgba(165, 166, 186, 0.42);
+  font-size: 10px;
+  text-align: center;
+}
+
+@keyframes lightSweep {
+
+  0%,
+  100% {
+    background-position: 120% 0;
+  }
+
+  50% {
+    background-position: -20% 0;
+  }
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 560px) {
+  .root {
+    align-items: start;
+    padding: max(34px, env(safe-area-inset-top)) 16px max(70px, env(safe-area-inset-bottom));
+  }
+
+  .card {
+    padding: 28px 22px 30px;
+    border-radius: 15px;
+  }
+
+  .orbit {
+    width: 125vw;
+  }
+
+  .orbitOne {
+    left: -70%;
+  }
+
+  .orbitTwo {
+    right: -70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .card,
+  .noise {
+    animation: none;
+  }
+}

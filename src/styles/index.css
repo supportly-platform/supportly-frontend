@@ -1,0 +1,7 @@
+/* Prebuilt HeroUI stylesheet keeps the app buildable in environments where Tailwind's compiler package is not installed. */
+@import "../../node_modules/@heroui/styles/dist/heroui.min.css";
+@import "./tokens.css";
+@import "./typography.css";
+@import "./gradients.css";
+@import "./animations.css";
+@import "./utilities.css";
